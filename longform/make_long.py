@@ -33,6 +33,7 @@ video.json (relative paths resolve against its folder):
 Times in "at" are seconds after the cut, or "@word" (first word in the shot's text starting with it), or "@word+0.2".
 """
 import argparse
+import bisect
 import json
 import math
 import re
@@ -931,7 +932,281 @@ def mg_wave(fr, t, d, p, ctx):
     blit(fr, text_layer(str(num), ANTON, 200, WHITE if num < 10 else YELLOW, glow=0 if num < 10 else 14), W - 260, H * 0.2)
     blit(fr, text_layer(p.get("label", "THE URGE"), INTER_SB, 48, (170, 180, 195), track=12), W / 2, H * 0.84, alpha=min(1, t / 0.3))
 
+# ---- video 7 ("overthinking" sample) graphics: ideas borrowed from motion-graphics repos (Manim-style math
+# animation, pixel art, a Blender-like 3D object, physics simulation), all drawn natively with numpy/cv2.
+SERIF = next((f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf",
+                          "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf") if Path(f).exists()), INTER)
+MONO = next((f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+                         "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf") if Path(f).exists()), INTER)
+BLUE3B = (88, 196, 221)
+_LAYERS = {}
+
+
+def cached(key, fn):
+    if key not in _LAYERS:
+        _LAYERS[key] = fn()
+    return _LAYERS[key]
+
+
+def rot_layer(layer, ang):
+    """Rotate an RGBA layer by ang degrees on an expanded canvas."""
+    if abs(ang) < 0.05:
+        return layer
+    h, w = layer.shape[:2]
+    M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, 1.0)
+    c, s = abs(M[0, 0]), abs(M[0, 1])
+    nw, nh = int(h * s + w * c) + 2, int(h * c + w * s) + 2
+    M[0, 2] += nw / 2 - w / 2
+    M[1, 2] += nh / 2 - h / 2
+    return cv2.warpAffine(layer, M, (nw, nh), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+
+
+def write_on(layer, k, fill_k):
+    """Manim-style 'Write': the outline is drawn left to right (k 0..1), then the fill fades in (fill_k 0..1)."""
+    a = layer[..., 3]
+    edge = cv2.subtract(a, cv2.erode(a, np.ones((5, 5), np.uint8)))
+    cols = (np.arange(a.shape[1]) <= k * a.shape[1] * 1.02)[None, :]
+    out = layer.copy()
+    out[..., 3] = np.where(cols, np.maximum(edge, (a * fill_k).astype(np.uint8)), 0)
+    return out
+
+
+def mg_manim(fr, t, d, p, ctx):
+    """3Blue1Brown-style math animation on near-black: p.mode "donut" (circle drawn, sector sweeps to p.pct at p.at,
+    counter, p.lines written on the right) or "bars" (axes drawn, p.bars [[label, value, "yellow"|"blue"], ...] grow
+    at p.times, values hidden, p.axis label). p.title is written at the top."""
+    fr[:] = (14, 16, 22)
+    if p.get("title"):
+        lay = cached(("mt", p["title"]), lambda: text_layer(p["title"], INTER_SB, 46, WHITE, track=6))
+        blit(fr, write_on(lay, ease_io(t / 0.6), min(1, max(0, (t - 0.3) / 0.4))), W / 2, H * 0.11)
+    if p.get("mode", "donut") == "donut":
+        cx, cy, r = int(W * 0.33), int(H * 0.53), 270
+        k = ease_io(t / 0.7)
+        if k > 0:
+            cv2.ellipse(fr, (cx, cy), (r, r), -90, 0, 360 * k, BLUE3B, 7, cv2.LINE_AA)
+        t0 = ctx.at(p.get("at", 0.6))
+        f = ease_io((t - t0) / 0.9) if t >= t0 else 0
+        pct = p.get("pct", 47)
+        if f > 0:
+            ov = fr.copy()
+            cv2.ellipse(ov, (cx, cy), (r - 4, r - 4), -90, 0, 3.6 * pct * f, YELLOW, -1, cv2.LINE_AA)
+            fr[:] = cv2.addWeighted(ov, 0.75, fr, 0.25, 0)
+            cv2.ellipse(fr, (cx, cy), (r, r), -90, 0, 360, BLUE3B, 7, cv2.LINE_AA)
+            cv2.circle(fr, (cx, cy), int(r * 0.55), (14, 16, 22), -1, cv2.LINE_AA)
+            num = text_layer(f"{pct * f:.0f}%", ANTON, 130, YELLOW if f >= 1 else WHITE, glow=12 if f >= 1 else 0)
+            blit(fr, num, cx, cy, scale=1 + 0.12 * (1 - ease_out((t - t0 - 0.9) / 0.2)) if f >= 1 else 1.0)
+        for i, (line, at) in enumerate(zip(p.get("lines", []), p.get("line_times", [0.3, 0.9]))):
+            ta = t - ctx.at(at)
+            if ta > 0:
+                lay = cached(("ml", line), lambda: text_layer(line, SERIF, 84, WHITE if i else BLUE3B))
+                blit(fr, write_on(lay, ease_io(ta / 0.7), min(1, max(0, (ta - 0.45) / 0.35))), W * 0.70, H * (0.42 + 0.17 * i))
+    else:
+        x0, y0, x1, y1 = 360, int(H * 0.80), int(W * 0.78), int(H * 0.24)
+        kx, ky = ease_io(t / 0.45), ease_io((t - 0.15) / 0.45)
+        if kx > 0:
+            cv2.arrowedLine(fr, (x0, y0), (int(x0 + (x1 - x0) * kx), y0), WHITE, 4, cv2.LINE_AA, tipLength=0.02)
+        if ky > 0:
+            cv2.arrowedLine(fr, (x0, y0), (x0, int(y0 + (y1 - y0) * ky)), WHITE, 4, cv2.LINE_AA, tipLength=0.03)
+            lay = cached(("ma", p.get("axis", "")), lambda: text_layer(p.get("axis", ""), SERIF, 52, BLUE3B))
+            blit(fr, write_on(lay, ky, ky), x0, y1 - 50)
+        bars = p.get("bars", [])
+        bw, gap = 300, 220
+        for i, (label, val, col) in enumerate(bars):
+            ta = t - ctx.at(p.get("times", [0.5 + 0.5 * j for j in range(len(bars))])[i])
+            if ta <= 0:
+                continue
+            g = ease_back(ta / 0.6)
+            bx = x0 + 160 + i * (bw + gap)
+            top = y0 - (y0 - y1 - 60) * val / 100 * g
+            c = YELLOW if col == "yellow" else BLUE3B
+            ov = fr.copy()
+            cv2.rectangle(ov, (bx, int(top)), (bx + bw, y0 - 3), c, -1)
+            fr[:] = cv2.addWeighted(ov, 0.45, fr, 0.55, 0)
+            cv2.rectangle(fr, (bx, int(top)), (bx + bw, y0 - 3), c, 5, cv2.LINE_AA)
+            lay = cached(("mb", label), lambda: text_layer(label, INTER_SB, 44, WHITE, track=4))
+            blit(fr, write_on(lay, ease_io(ta / 0.5), min(1, ta / 0.6)), bx + bw / 2, y0 + 50)
+
+
+PIX_MAN = ["..YYYY..", ".YYYYYY.", ".YKYYKY.", ".YYYYYY.", "..YKKY..", "...YY...", ".YYYYYY.", "Y.YYYY.Y",
+           "Y.YYYY.Y", "..YYYY.."]
+PIX_LEGS = [["..Y..Y..", "..Y..Y..", ".YY..YY."], ["..Y.Y...", ".Y...Y..", "YY....YY"]]
+
+
+def mg_arcade(fr, t, d, p, ctx):
+    """8-bit pixel-art scene (rendered at 320x180, scaled x6 with hard pixels): night sky with twinkling stars and a
+    moon, a pixel yellow man walks to a time clock and punches in at p.at; p.clock (e.g. "02:00"), p.title/p.sub flash."""
+    lw, lh = 320, 180
+    c = np.zeros((lh, lw, 3), np.uint8)
+    c[:] = np.linspace([10, 12, 34], [26, 18, 48], lh)[:, None, :].astype(np.uint8)
+    rng = np.random.default_rng(11)
+    for x, y, ph in zip(rng.integers(0, lw, 46), rng.integers(0, 120, 46), rng.uniform(0, 6, 46)):
+        if math.sin(t * 5 + ph) > -0.3:
+            c[y, x] = (230, 230, 255) if math.sin(t * 5 + ph) > 0.6 else (120, 120, 170)
+    yy, xx = np.mgrid[0:lh, 0:lw]
+    moon = ((xx - 282) ** 2 + (yy - 30) ** 2 <= 12 ** 2) & ~((xx - 288) ** 2 + (yy - 26) ** 2 <= 11 ** 2)
+    c[moon] = (250, 240, 190)
+    c[150:] = (34, 30, 52)
+    c[150, :] = (90, 84, 120)
+    c[92:150, 214:252] = (70, 70, 90)                      # time clock
+    c[92, 214:252] = c[149, 214:252] = (130, 130, 150)
+    c[100:116, 219:247] = (8, 10, 8)
+    c[128:131, 224:242] = (10, 10, 10)                     # card slot
+    t_at = ctx.at(p.get("at", 1.2))
+    walk = min(1, t / max(t_at, 0.1))
+    px = int(30 + (196 - 30) * ease_out(walk) if walk < 1 else 196)
+    sprite = PIX_MAN + PIX_LEGS[int(t / 0.14) % 2 if walk < 1 else 0]
+    for sy, row in enumerate(sprite):
+        for sx, ch in enumerate(row):
+            if ch != ".":
+                col = (255, 214, 10) if ch == "Y" else (0, 0, 0)
+                c[124 + sy * 2:126 + sy * 2, px + sx * 2:px + sx * 2 + 2] = col
+    im = Image.fromarray(c)
+    dr = ImageDraw.Draw(im)
+    dr.fontmode = "1"
+    clock_on = t >= t_at
+    dr.text((221, 101), p.get("clock", "02:00"), font=ImageFont.truetype(MONO, 11),
+            fill=(255, 60, 60) if clock_on and int((t - t_at) * 6) % 2 == 0 else (120, 30, 30))
+    if clock_on:
+        ka = min(1, (t - t_at) / 0.25)
+        cy_card = int(118 + 10 * ka)
+        dr.rectangle((228, cy_card - 8, 238, cy_card), fill=(240, 240, 240))
+        if t - t_at > 0.25:
+            f = ImageFont.truetype(MONO, 22)
+            title = p.get("title", "CLOCK IN")
+            tw = dr.textlength(title, font=f)
+            if int((t - t_at) * 4) % 4 != 3:
+                dr.text(((lw - tw) / 2 + 2, 26), title, font=f, fill=(0, 0, 0))
+                dr.text(((lw - tw) / 2, 24), title, font=f, fill=(255, 214, 10))
+            if p.get("sub"):
+                fs = ImageFont.truetype(MONO, 11)
+                sw = dr.textlength(p["sub"], font=fs)
+                dr.text(((lw - sw) / 2, 54), p["sub"], font=fs, fill=(240, 240, 255))
+    fr[:] = cv2.resize(np.asarray(im), (W, H), interpolation=cv2.INTER_NEAREST)
+
+
+_BRAIN = {}
+
+
+def brain_points():
+    """Point cloud of a stylised brain (two wrinkled hemispheres) + nearest-neighbour edges, cached."""
+    if not _BRAIN:
+        rng = np.random.default_rng(5)
+        pts = []
+        for side in (-1, 1):
+            u, v = rng.uniform(0, 2 * np.pi, 260), np.arccos(rng.uniform(-1, 1, 260))
+            r = 1 + 0.07 * np.sin(7 * u) * np.sin(5 * v)
+            x = 0.55 * r * np.sin(v) * np.cos(u)
+            y = 0.72 * r * np.cos(v)
+            z = 1.0 * r * np.sin(v) * np.sin(u)
+            x = np.abs(x) * side + side * 0.06
+            keep = y > -0.55
+            pts.append(np.stack([x, y, z], 1)[keep])
+        P = np.concatenate(pts)
+        dd = ((P[:, None] - P[None]) ** 2).sum(-1)
+        np.fill_diagonal(dd, 9)
+        nb = np.argsort(dd, 1)[:, :2]
+        E = np.unique(np.sort(np.stack([np.repeat(np.arange(len(P)), 2), nb.ravel()], 1), 1), axis=0)
+        _BRAIN.update(P=P, E=E)
+    return _BRAIN["P"], _BRAIN["E"]
+
+
+def mg_orbit3d(fr, t, d, p, ctx):
+    """Blender-style 3D object: a wireframe brain point cloud slowly orbiting in perspective, yellow impulses firing
+    along its edges; p.label slams in under it at p.at."""
+    fr[:] = (6, 8, 12)
+    P, E = brain_points()
+    a = 0.6 + t * 0.55
+    ca, sa = math.cos(a), math.sin(a)
+    tilt = 0.25
+    x = P[:, 0] * ca + P[:, 2] * sa
+    z = -P[:, 0] * sa + P[:, 2] * ca
+    y = P[:, 1] * math.cos(tilt) - z * math.sin(tilt)
+    z = P[:, 1] * math.sin(tilt) + z * math.cos(tilt)
+    s = 1 + 0.04 * ease_back(t / 0.5)
+    f = 980 * s / (z + 3.0)
+    sx, sy = W / 2 + x * f * 1.25, H * 0.43 - y * f * 1.25
+    depth = np.clip((1.2 - z) / 2.4, 0.15, 1)
+    for i, j in E:
+        k = (depth[i] + depth[j]) / 2
+        cv2.line(fr, (int(sx[i]), int(sy[i])), (int(sx[j]), int(sy[j])), tuple(int(c * k * 0.75) for c in (150, 175, 210)), 1, cv2.LINE_AA)
+    for i in range(len(P)):
+        cv2.circle(fr, (int(sx[i]), int(sy[i])), 2 + int(2 * depth[i]), tuple(int(c * depth[i]) for c in (210, 225, 245)), -1, cv2.LINE_AA)
+    rng = np.random.default_rng(int(t / 0.12))
+    for e in rng.choice(len(E), 14, replace=False):
+        i, j = E[e]
+        q = (t / 0.12) % 1
+        px, py = sx[i] + (sx[j] - sx[i]) * q, sy[i] + (sy[j] - sy[i]) * q
+        cv2.circle(fr, (int(px), int(py)), 7, YELLOW, -1, cv2.LINE_AA)
+    glow = cv2.GaussianBlur(fr, (0, 0), 9)
+    fr[:] = cv2.add(fr, (glow * 0.8).astype(np.uint8))
+    if p.get("label"):
+        ta = t - ctx.at(p.get("at", 0.5))
+        if ta > 0:
+            lay = cached(("ol", p["label"]), lambda: text_layer(p["label"], ANTON, 96, YELLOW, glow=10, track=3))
+            blit(fr, lay, W / 2, H * 0.80, scale=1 + 0.3 * (1 - ease_out(ta / 0.18)), alpha=min(1, ta / 0.08))
+
+
+def mg_physics(fr, t, d, p, ctx):
+    """Physics simulation: labelled blocks fall at p.blocks [[text, "@word"], ...] under gravity, bounce, tilt and
+    stack on the floor; the newest block is yellow; each landing shakes the frame. p.title at the top."""
+    fr[:] = (10, 10, 13)
+    floor = int(H * p.get("floor", 0.80))
+    cv2.line(fr, (360, floor), (W - 360, floor), (120, 120, 130), 3, cv2.LINE_AA)
+    if p.get("title"):
+        blit(fr, cached(("pt", p["title"]), lambda: text_layer(p["title"], INTER_SB, 44, (200, 200, 205), track=6)),
+             W / 2, H * 0.09, alpha=min(1, t / 0.2))
+    g, dt = 7000.0, 1 / 300
+    offs, angs = [-30, 60, -50, 20, -10], [-3.5, 4.0, -2.0, 3.0, -1.5]
+    stack, shake = floor, 0.0
+    drawn = []
+    for i, (txt, at) in enumerate(p["blocks"]):
+        t0 = ctx.at(at)
+        newest = all(t < ctx.at(b[1]) for b in p["blocks"][i + 1:])
+        lay = cached(("pb", txt, newest), lambda: block_layer(txt, YELLOW if newest else WHITE))
+        hgt = lay.shape[0] - 30
+        rest = stack - hgt / 2
+        stack -= hgt - 6
+        if t < t0:
+            continue
+        y, vy, land = -200.0, 0.0, None
+        tt = 0.0
+        while tt < t - t0:
+            vy += g * dt
+            y += vy * dt
+            if y >= rest:
+                y = rest
+                if land is None:
+                    land = tt
+                vy = -vy * 0.32 if abs(vy) > 300 else 0.0
+            tt += dt
+        a0 = 22 * (1 if i % 2 else -1)
+        tl = land if land is not None else math.sqrt(2 * (rest + 200) / g)
+        ang = a0 + (angs[i % 5] - a0) * ease_out((t - t0) / max(tl, 0.05))
+        if land is not None:
+            since = t - t0 - land
+            ang += 4 * math.exp(-since * 7) * math.sin(since * 30)
+            shake = max(shake, 16 * math.exp(-since * 14))
+        drawn.append((rot_layer(lay, ang), W / 2 + offs[i % 5], y))
+    for lay, x, y in drawn:
+        blit(fr, lay, x, y)
+    if shake > 0.5:
+        fr[:] = np.roll(fr, int(shake * math.sin(t * 80)), axis=0)
+
+
+def block_layer(txt, col):
+    lay = text_layer(txt, ANTON, 84, (16, 16, 16), track=2)
+    h, w = lay.shape[:2]
+    pad = 34
+    im = np.zeros((h + pad, w + 2 * pad, 4), np.uint8)
+    cv2.rectangle(im, (6, 6), (im.shape[1] - 6, im.shape[0] - 6), (*col, 255), -1, cv2.LINE_AA)
+    a = lay[..., 3:4].astype(np.float32) / 255
+    sl = im[pad // 2:pad // 2 + h, pad:pad + w]
+    sl[..., :3] = (sl[..., :3] * (1 - a) + lay[..., :3] * a).astype(np.uint8)
+    return im
+
+
 MG = {"kinetic": mg_kinetic, "title": mg_title, "year": mg_year, "grid": mg_grid, "bars": mg_bars,
+      "manim": mg_manim, "arcade": mg_arcade, "orbit3d": mg_orbit3d, "physics": mg_physics,
       "list": mg_list, "chapter": mg_chapter, "versus": mg_versus, "recap": mg_recap,
       "chat": mg_chat, "marker": mg_marker, "quote": mg_quote, "reason": mg_reason, "checklist": mg_checklist,
       "curve": mg_curve, "lesson": mg_lesson, "polaroid": mg_polaroid, "loop": mg_loop, "receipt": mg_receipt, "timer": mg_timer,
@@ -984,9 +1259,12 @@ GRADES = {   # stock-footage looks, picked per video with "style": {"grade": ...
     "film": "eq=saturation=0.6:contrast=1.05:brightness=0.0:gamma=1.0,colorbalance=rs=0.08:gs=0.03:bs=-0.06:rh=0.05:bh=-0.04,curves=all='0/0.08 0.5/0.5 1/0.9'",
     "night": "eq=saturation=0.45:contrast=1.12:brightness=-0.05:gamma=0.92,colorbalance=rs=-0.08:gs=-0.02:bs=0.12:rm=-0.05:bm=0.06,curves=all='0/0.03 0.5/0.45 1/0.94'",
     "bw": "hue=s=0.05,eq=contrast=1.2:brightness=-0.035:gamma=0.94,curves=all='0/0.03 0.5/0.46 1/0.95'",
+    "cine": "split[m][h];[h]curves=all='0/0 0.72/0 1/1',gblur=sigma=14,colorchannelmixer=rr=1:gg=0.4:bb=0.12[hl];"
+            "[m]eq=saturation=0.68:contrast=1.08:brightness=-0.02:gamma=0.98,colorbalance=rs=-0.06:gs=0.0:bs=0.07:rh=0.07:gh=0.02:bh=-0.07,"
+            "curves=all='0/0.06 0.5/0.49 1/0.93'[g];[g][hl]blend=all_mode=screen:all_opacity=0.55",
     "warm": "eq=saturation=0.72:contrast=1.1:brightness=-0.03:gamma=0.96,colorbalance=rs=0.05:gs=0.01:bs=-0.04:rh=0.06:bh=-0.05,curves=all='0/0.04 0.5/0.48 1/0.96'",
 }
-STYLE = {"grade": "cool", "captions": "phrase", "caption_y": 0.86, "vignette": 0.38, "grain": 4, "chip": None}
+STYLE = {"grade": "cool", "captions": "phrase", "caption_y": 0.86, "vignette": 0.38, "grain": 4, "chip": None, "beat": 0.0}
 
 
 class VideoSource:
@@ -1126,6 +1404,8 @@ def caption_layer(words, active):
         return caption_karaoke(words, active)
     if STYLE["captions"] == "highlight":
         return caption_highlight(words, active)
+    if STYLE["captions"] == "outline":
+        return caption_outline(words, active)
     f = ImageFont.truetype(INTER, 66)
     sp = f.getlength(" ")
     ws = [f.getlength(w) for w in words]
@@ -1142,6 +1422,35 @@ def caption_layer(words, active):
         x += wl + sp
     sh = sh.filter(ImageFilter.GaussianBlur(6))
     return np.asarray(Image.alpha_composite(sh, im))
+
+
+def caption_outline(words, active):
+    """Caption variant: tall UPPERCASE Anton words drawn as hollow white outlines; the spoken word fills solid yellow
+    with a glow; a soft dark shadow keeps it readable on bright stock."""
+    f = ImageFont.truetype(ANTON, 84)
+    words = [w.upper() for w in words]
+    sp = f.getlength(" ") * 1.3
+    ws = [f.getlength(w) for w in words]
+    asc, desc = f.getmetrics()
+    tw, th = int(sum(ws) + sp * (len(words) - 1)) + 80, asc + desc + 60
+    mask_all = Image.new("L", (tw, th), 0)
+    mask_act = Image.new("L", (tw, th), 0)
+    da, dm = ImageDraw.Draw(mask_all), ImageDraw.Draw(mask_act)
+    x = 40
+    for k, (w, wl) in enumerate(zip(words, ws)):
+        (dm if k == active else da).text((x, 26), w, font=f, fill=255)
+        x += wl + sp
+    a_all, a_act = np.asarray(mask_all), np.asarray(mask_act)
+    edge = cv2.subtract(cv2.dilate(a_all, np.ones((5, 5), np.uint8)), cv2.erode(a_all, np.ones((3, 3), np.uint8)))
+    shadow = cv2.GaussianBlur(cv2.dilate(np.maximum(a_all, a_act), np.ones((9, 9), np.uint8)), (0, 0), 8)
+    glow = cv2.GaussianBlur(a_act, (0, 0), 10)
+    out = np.zeros((th, tw, 4), np.float32)
+    out[..., 3] = shadow * 0.75
+    for a, col in ((glow * 0.8, YELLOW), (edge, WHITE), (a_act, YELLOW)):
+        al = a.astype(np.float32)[..., None] / 255
+        out[..., :3] = out[..., :3] * (1 - al) + np.array(col, np.float32) * al
+        out[..., 3] = np.maximum(out[..., 3], a)
+    return out.clip(0, 255).astype(np.uint8)
 
 
 def caption_highlight(words, active):
@@ -1240,6 +1549,26 @@ def caption_pill(words, active):
 
 
 # ---------------------------------------------------------------- main
+def cue_beats(spec, base, starts, total):
+    """Strong beats (onset strength above the track's median) of the music bed, on the video timeline, from each
+    track's <name>.beats.json (reels/audio/beats.py); used for the "beat" pulse (librosa beat-synced editing)."""
+    cues = spec.get("music_cues") or [{"shot": 0, "music": spec["music"], "start": spec.get("music_start", 0)}]
+    out, resume = [], {}
+    for k, cue in enumerate(cues):
+        path = (base / cue["music"]).resolve()
+        t0 = 0.0 if k == 0 else starts[cue["shot"]]
+        t1 = starts[cues[k + 1]["shot"]] if k + 1 < len(cues) else total
+        src = cue.get("start", resume.get(path, 0.0))
+        resume[path] = src + (t1 - t0)
+        bj = path.with_suffix(".beats.json")
+        if not bj.exists():
+            continue
+        b = json.loads(bj.read_text())
+        med = float(np.median(b["strength"]))
+        out += [t0 + bt - src for bt, st in zip(b["beats"], b["strength"]) if st >= med and src <= bt < src + (t1 - t0)]
+    return sorted(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
@@ -1334,6 +1663,7 @@ def main():
                 lp = sosfilt(butter(2, 3000 - k * 800, fs=SR, output="sos"), word, axis=0)
                 voice[s:e] += lp[: e - s] * g
     mix = voice.copy()
+    beat_times = []
     if spec.get("music_cues") or spec.get("music"):
         music = music_bed(spec, base, starts, len(voice))
         mf = np.zeros(len(music), np.float32)
@@ -1361,6 +1691,8 @@ def main():
         fo = int(spec.get("music_fade", 2.0) * SR)
         gain[-fo:] *= np.linspace(1, 0, fo)
         mix += music * gain[:, None] * spec.get("music_volume", 0.35)
+        if STYLE.get("beat"):
+            beat_times.extend(cue_beats(spec, base, starts, len(voice) / SR))
     for si, sh in enumerate(shots):
         amb = sh.get("amb")
         if amb:
@@ -1597,6 +1929,17 @@ def main():
                     mix_ = (A.astype(np.float32) * (1 - w) + B.astype(np.float32) * w).astype(np.uint8)
                     k = int(2 + 40 * math.sin(math.pi * p)) | 1
                     fr = cv2.GaussianBlur(mix_, (k, k), 0)
+                elif kind == "burn":      # film burn: a warm light leak flares across the cut
+                    base_fr = A if p < 0.5 else B
+                    w = math.sin(math.pi * p)
+                    sw, shh = W // 8, H // 8
+                    gy, gx = np.mgrid[0:shh, 0:sw].astype(np.float32)
+                    cx_ = sw * (-0.2 + 1.4 * p)
+                    blob = np.exp(-(((gx - cx_) / (sw * 0.35)) ** 2 + ((gy - shh * 0.45) / (shh * 0.6)) ** 2))
+                    blob = cv2.resize(blob, (W, H))[..., None] * w * 1.3
+                    leak = np.array([255, 140, 50], np.float32) * blob
+                    f32b = base_fr.astype(np.float32)
+                    fr = (255 - (255 - f32b) * (255 - leak) / 255).clip(0, 255).astype(np.uint8)
                 elif kind == "dip":
                     base_fr = A if p < 0.5 else B
                     fr = (base_fr.astype(np.float32) * abs(p - 0.5) * 2).astype(np.uint8)
@@ -1617,6 +1960,10 @@ def main():
                     pop = 1 + 0.12 * (1 - ease_out((T - s) / 0.12))
                     blit(fr, lay, W / 2, H * STYLE["caption_y"], scale=pop)
                     break
+            if beat_times and shots[si].get("beat", True):
+                bi = bisect.bisect_right(beat_times, T) - 1
+                if bi >= 0 and T - beat_times[bi] < 0.3:
+                    fr = warp(fr, 0.5, 0.5, 1 + STYLE["beat"] * math.exp(-(T - beat_times[bi]) / 0.07))
             if spec.get("progress"):
                 rect(fr, 0, H - 7, W * T / total, H, YELLOW, 0.9)
             if STYLE["chip"] and T > STYLE["chip"].get("from", 0):

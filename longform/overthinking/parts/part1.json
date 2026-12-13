@@ -1,0 +1,679 @@
+{
+ "out": "../../output/overthinking/sample.mp4",
+ "audio": "p1.wav",
+ "speed": 1.0,
+ "tail": 1.6,
+ "music_fade": 1.6,
+ "fade_out": 1.4,
+ "music_cues": [
+  {
+   "shot": 0,
+   "music": "../../../reels/audio/music/echoes.mp3",
+   "start": 140.0
+  },
+  {
+   "shot": 7,
+   "music": "../../../reels/audio/music/out-of-this-world.mp3",
+   "start": 80.0
+  },
+  {
+   "shot": 9,
+   "music": "../../../reels/audio/music/fifth-of-february.mp3",
+   "start": 20.0
+  },
+  {
+   "shot": 12,
+   "music": "../../../reels/audio/music/echoes.mp3"
+  },
+  {
+   "shot": 20,
+   "music": "../../../reels/audio/music/out-of-this-world.mp3"
+  }
+ ],
+ "music_volume": 0.32,
+ "progress": true,
+ "style": {
+  "grade": "cine",
+  "captions": "outline",
+  "caption_y": 0.86,
+  "vignette": 0.36,
+  "grain": 4,
+  "beat": 0.018,
+  "chip": {
+   "text": "2:00 AM · OVERTHINKING",
+   "from": 2.5
+  }
+ },
+ "shots": [
+  {
+   "text": "It's two in the morning.",
+   "v": {
+    "video": "../stock/insomnia-clock.mp4",
+    "start": 2.0,
+    "zoom": 1.08
+   },
+   "sfx": [
+    "hook",
+    {
+     "name": "tick",
+     "at": "@two"
+    }
+   ],
+   "punch": {
+    "at": "@two",
+    "zoom": 1.24
+   },
+   "overlays": [
+    {
+     "mg": "tag",
+     "text": "● 02:00 AM",
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Your body is exhausted,",
+   "v": {
+    "img": "../img/o-bed-awake.jpg",
+    "focus": [
+     0.34,
+     0.48
+    ],
+    "zoom": 1.15,
+    "to": [
+     0.32,
+     0.45
+    ],
+    "to_zoom": 1.45,
+    "drift": 0
+   },
+   "in": "burn",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "text": "but your brain just called a meeting.",
+   "v": {
+    "img": "../img/o-brain-meeting-c.jpg",
+    "focus": [
+     0.5,
+     0.42
+    ],
+    "zoom": 1.05,
+    "to": [
+     0.54,
+     0.28
+    ],
+    "to_zoom": 1.42,
+    "drift": 0
+   },
+   "in": "zoom",
+   "sfx": [
+    {
+     "name": "sweep",
+     "gain": 0.45
+    },
+    {
+     "name": "reveal",
+     "at": "@meeting",
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "text": "That thing you said at work.",
+   "v": {
+    "video": "../stock/office-meeting.mp4",
+    "start": 2.0,
+    "zoom": 1.08
+   },
+   "in": "whip",
+   "sfx": [
+    {
+     "name": "swoosh-fast",
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "text": "The text she never answered.",
+   "v": {
+    "mg": "physics",
+    "title": "2:00 AM AGENDA",
+    "blocks": [
+     [
+      "WORK MISTAKE",
+      0.05
+     ],
+     [
+      "NO REPLY",
+      "@never"
+     ]
+    ]
+   },
+   "in": "rgb",
+   "sfx": [
+    {
+     "name": "zap",
+     "gain": 0.45
+    },
+    {
+     "name": "impact",
+     "at": 0.35,
+     "gain": 0.5
+    },
+    {
+     "name": "boom",
+     "at": "@never",
+     "gain": 0.55
+    }
+   ],
+   "captions": false
+  },
+  {
+   "text": "A conversation from six years ago",
+   "v": {
+    "img": "../img/o-replay-b.jpg",
+    "focus": [
+     0.55,
+     0.45
+    ],
+    "zoom": 1.05,
+    "to": [
+     0.65,
+     0.36
+    ],
+    "to_zoom": 1.4,
+    "drift": 0
+   },
+   "in": "burn",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "text": "that you still replay, word for word.",
+   "v": {
+    "img": "../img/o-replay-b.jpg",
+    "focus": [
+     0.36,
+     0.48
+    ],
+    "zoom": 1.45,
+    "to": [
+     0.66,
+     0.34
+    ],
+    "to_zoom": 1.55,
+    "drift": 0
+   },
+   "in": "cut",
+   "overlays": [
+    {
+     "mg": "tag",
+     "text": "◀◀ REPLAY  6 YRS AGO",
+     "at": "@replay"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "shutter",
+     "at": "@replay"
+    }
+   ]
+  },
+  {
+   "text": "If that's you, you're not broken.",
+   "v": {
+    "mg": "marker",
+    "lines": [
+     "YOU'RE",
+     "NOT BROKEN."
+    ],
+    "mark": [
+     "NOT BROKEN."
+    ],
+    "times": [
+     0.0,
+     "@not"
+    ]
+   },
+   "in": "pixel",
+   "sfx": [
+    {
+     "name": "glitch-hit",
+     "gain": 0.45
+    },
+    {
+     "name": "bass",
+     "at": "@broken",
+     "gain": 0.6
+    }
+   ],
+   "captions": false
+  },
+  {
+   "text": "Your brain is doing exactly what it was built to do.",
+   "v": {
+    "mg": "orbit3d",
+    "label": "DEFAULT MODE",
+    "at": "@built"
+   },
+   "in": "zoom",
+   "sfx": [
+    {
+     "name": "sweep",
+     "gain": 0.45
+    },
+    {
+     "name": "reveal",
+     "at": "@built",
+     "gain": 0.55
+    }
+   ],
+   "captions": false
+  },
+  {
+   "text": "My friend Emma calls it her night shift.",
+   "v": {
+    "video": "../stock/emma-awake.mp4",
+    "start": 2.0,
+    "zoom": 1.1
+   },
+   "in": "burn",
+   "pause_before": 0.25,
+   "overlays": [
+    {
+     "mg": "lower_third",
+     "title": "EMMA",
+     "sub": "My friend · 'The Night Shift'",
+     "at": "@Emma"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "swoosh",
+     "gain": 0.45
+    },
+    {
+     "name": "swoosh-fast",
+     "at": "@Emma",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "text": "The moment the lights go off,",
+   "v": {
+    "video": "../stock/emma-bed.mp4",
+    "start": 2.0,
+    "zoom": 1.08
+   },
+   "in": "cut",
+   "fx": [
+    {
+     "name": "light_off",
+     "at": "@off"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "switch",
+     "at": "@off",
+     "gain": 0.85
+    }
+   ]
+  },
+  {
+   "text": "her mind clocks in.",
+   "v": {
+    "mg": "arcade",
+    "clock": "02:00",
+    "title": "NIGHT SHIFT",
+    "sub": "MIND CLOCKS IN",
+    "at": "@clocks"
+   },
+   "in": "pixel",
+   "sfx": [
+    {
+     "name": "glitch-hit",
+     "gain": 0.45
+    },
+    {
+     "name": "click",
+     "at": "@clocks",
+     "gain": 0.8
+    },
+    {
+     "name": "pop",
+     "at": "@in",
+     "gain": 0.6
+    }
+   ],
+   "captions": false
+  },
+  {
+   "text": "And here's what surprised me.",
+   "v": {
+    "img": "../img/o-surprised-b.jpg",
+    "focus": [
+     0.45,
+     0.42
+    ],
+    "zoom": 1.08,
+    "to": [
+     0.38,
+     0.35
+    ],
+    "to_zoom": 1.42,
+    "drift": 0
+   },
+   "in": "whip",
+   "pause_before": 0.25,
+   "sfx": [
+    {
+     "name": "swoosh-fast",
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "text": "In 2010, two Harvard researchers,",
+   "v": {
+    "video": "../stock/campus.mp4",
+    "start": 2.0,
+    "zoom": 1.08
+   },
+   "in": "burn",
+   "overlays": [
+    {
+     "mg": "lower_third",
+     "title": "KILLINGSWORTH & GILBERT (2010)",
+     "sub": "Harvard University · Science",
+     "at": "@Harvard"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "swoosh",
+     "gain": 0.45
+    },
+    {
+     "name": "swoosh-fast",
+     "at": "@Harvard",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Matthew Killingsworth and Daniel Gilbert,",
+   "in": "cut",
+   "sfx": [
+    {
+     "name": "swoosh-fast",
+     "gain": 0.3
+    }
+   ],
+   "v": {
+    "video": "../stock/campus.mp4",
+    "start": 4.98,
+    "zoom": 1.24
+   }
+  },
+  {
+   "text": "pinged over two thousand people on their",
+   "v": {
+    "video": "../stock/phone-ping.mp4",
+    "start": 1.5,
+    "zoom": 1.12
+   },
+   "in": "whip",
+   "overlays": [
+    {
+     "mg": "notify",
+     "title": "Harvard Study",
+     "text": "What are you thinking right now?",
+     "at": "@pinged"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "swoosh-fast",
+     "gain": 0.45
+    },
+    {
+     "name": "pop",
+     "at": "@pinged",
+     "gain": 0.7
+    },
+    {
+     "name": "pop",
+     "at": "@pinged",
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "text": "phones at random moments of the day.",
+   "in": "cut",
+   "sfx": [
+    {
+     "name": "swoosh-fast",
+     "gain": 0.3
+    }
+   ],
+   "v": {
+    "video": "../stock/phone-ping.mp4",
+    "start": 3.85,
+    "zoom": 1.29
+   }
+  },
+  {
+   "text": "Almost half the time, forty-seven percent,",
+   "v": {
+    "mg": "manim",
+    "mode": "donut",
+    "title": "MIND WANDERING STUDY",
+    "pct": 47,
+    "at": "@half",
+    "lines": [
+     "Wandering mind",
+     "47% of the day"
+    ],
+    "line_times": [
+     0.1,
+     "@half"
+    ]
+   },
+   "in": "zoom",
+   "sfx": [
+    {
+     "name": "sweep",
+     "gain": 0.45
+    },
+    {
+     "name": "sweep",
+     "at": "@half",
+     "gain": 0.55
+    },
+    {
+     "name": "bass",
+     "at": "@percent",
+     "gain": 0.6
+    }
+   ],
+   "captions": false
+  },
+  {
+   "text": "people weren't thinking about what they were doing.",
+   "v": {
+    "img": "../img/o-wander.jpg",
+    "focus": [
+     0.52,
+     0.42
+    ],
+    "zoom": 1.05,
+    "to": [
+     0.48,
+     0.25
+    ],
+    "to_zoom": 1.42,
+    "drift": 0
+   },
+   "in": "burn",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "text": "And when their minds wandered, they were usually less happy.",
+   "v": {
+    "mg": "manim",
+    "mode": "bars",
+    "title": "HAPPINESS SCORE",
+    "axis": "Mood",
+    "bars": [
+     [
+      "PRESENT",
+      82,
+      "blue"
+     ],
+     [
+      "WANDERING",
+      42,
+      "yellow"
+     ]
+    ],
+    "times": [
+     0.2,
+     "@less"
+    ]
+   },
+   "in": "whip",
+   "sfx": [
+    {
+     "name": "swoosh-fast",
+     "gain": 0.45
+    },
+    {
+     "name": "impact",
+     "at": "@less",
+     "gain": 0.55
+    }
+   ],
+   "captions": false
+  },
+  {
+   "text": "So overthinking isn't a flaw in you.",
+   "v": {
+    "img": "../img/o-dial.jpg",
+    "focus": [
+     0.48,
+     0.48
+    ],
+    "zoom": 1.08,
+    "to": [
+     0.36,
+     0.42
+    ],
+    "to_zoom": 1.38,
+    "drift": 0
+   },
+   "in": "burn",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "text": "It's your brain's default setting.",
+   "v": {
+    "mg": "orbit3d",
+    "label": "DEFAULT SETTING",
+    "at": "@default"
+   },
+   "in": "rgb",
+   "sfx": [
+    {
+     "name": "zap",
+     "gain": 0.45
+    },
+    {
+     "name": "bass",
+     "at": "@default",
+     "gain": 0.65
+    }
+   ],
+   "captions": false
+  },
+  {
+   "text": "But why does it get so loud at night?",
+   "v": {
+    "img": "../img/o-loud-night-b.jpg",
+    "focus": [
+     0.5,
+     0.44
+    ],
+    "zoom": 1.05,
+    "to": [
+     0.5,
+     0.36
+    ],
+    "to_zoom": 1.45,
+    "drift": 0
+   },
+   "in": "rgb",
+   "shake": [
+    "@loud"
+   ],
+   "music_fx": "muffle",
+   "sfx": [
+    {
+     "name": "zap",
+     "gain": 0.45
+    },
+    {
+     "name": "zap",
+     "at": "@loud",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "text": "That's the part almost nobody talks about.",
+   "v": {
+    "video": "../stock/window-night.mp4",
+    "start": 2.0,
+    "zoom": 1.1
+   },
+   "in": "burn",
+   "voice_fx": {
+    "at": "@nobody",
+    "fx": "echo"
+   },
+   "sfx": [
+    {
+     "name": "swoosh",
+     "gain": 0.45
+    },
+    {
+     "name": "boom",
+     "at": "@nobody",
+     "gain": 0.6
+    }
+   ]
+  }
+ ]
+}

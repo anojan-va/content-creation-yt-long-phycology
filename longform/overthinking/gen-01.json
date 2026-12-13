@@ -1,0 +1,119 @@
+{
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "2048x1152",
+ "workers": 4,
+ "jobs": [
+  {
+   "out": "img/o-bed-awake.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a dark bedroom at night drawn in thin white lines, a bed with a pillow and blanket, a window with a crescent moon on the right. Scene: the yellow man lies on his back in the bed under the blanket, eyes wide open, staring at the ceiling, exhausted.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8101
+  },
+  {
+   "out": "img/o-bed-awake-b.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a dark bedroom at night drawn in thin white lines, a bed with a pillow and blanket, a window with a crescent moon on the right. Scene: the yellow man lies on his back in the bed under the blanket, eyes wide open, staring at the ceiling, exhausted.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8203
+  },
+  {
+   "out": "img/o-brain-meeting.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a dark bedroom at night, a bed in the lower part of the frame. Scene: the yellow man lies in bed with his eyes open; above his head floats a large white line-art thought cloud, and inside the cloud is a small boardroom table with five empty office chairs around it, like a meeting about to start.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8103
+  },
+  {
+   "out": "img/o-brain-meeting-b.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a dark bedroom at night, a bed in the lower part of the frame. Scene: the yellow man lies in bed with his eyes open; above his head floats a large white line-art thought cloud, and inside the cloud is a small boardroom table with five empty office chairs around it, like a meeting about to start.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8205
+  },
+  {
+   "out": "img/o-replay.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: an empty dark cinema drawn in thin white lines, rows of seats, a big white-outlined screen showing two simple white line-art stick figures talking. Scene: the yellow man sits alone in a cinema seat seen from behind and slightly to the side, hugging his knees, watching the screen.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8105
+  },
+  {
+   "out": "img/o-replay-b.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: an empty dark cinema drawn in thin white lines, rows of seats, a big white-outlined screen showing two simple white line-art stick figures talking. Scene: the yellow man sits alone in a cinema seat seen from behind and slightly to the side, hugging his knees, watching the screen.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8207
+  },
+  {
+   "out": "img/o-surprised.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a simple desk with a desk lamp drawn in white lines. Scene: the yellow man sits at the desk and leans back in surprise, eyebrows raised, mouth open in a small O, holding a single sheet of paper in both hands.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8107
+  },
+  {
+   "out": "img/o-surprised-b.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a simple desk with a desk lamp drawn in white lines. Scene: the yellow man sits at the desk and leans back in surprise, eyebrows raised, mouth open in a small O, holding a single sheet of paper in both hands.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8209
+  },
+  {
+   "out": "img/o-wander.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a kitchen sink drawn in white lines with a few plates. Scene: the yellow man stands at the sink washing a plate, but his eyes look up and away; a white line-art thought bubble rises from his head showing a tiny beach with a palm tree.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8109
+  },
+  {
+   "out": "img/o-wander-b.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a kitchen sink drawn in white lines with a few plates. Scene: the yellow man stands at the sink washing a plate, but his eyes look up and away; a white line-art thought bubble rises from his head showing a tiny beach with a palm tree.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8211
+  },
+  {
+   "out": "img/o-dial.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: pure black empty space. Scene: the yellow man stands next to a giant round control knob as tall as he is, drawn in white lines, with tick marks around it and the pointer turned all the way to the maximum; he looks at the knob with a puzzled face, one hand on his chin.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8111
+  },
+  {
+   "out": "img/o-dial-b.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: pure black empty space. Scene: the yellow man stands next to a giant round control knob as tall as he is, drawn in white lines, with tick marks around it and the pointer turned all the way to the maximum; he looks at the knob with a puzzled face, one hand on his chin.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8213
+  },
+  {
+   "out": "img/o-loud-night.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a dark bedroom at night, a bed, a window with a crescent moon. Scene: the yellow man sits up in bed pressing both hands over his ears, eyes squeezed shut; dozens of small white line-art speech bubbles and zigzag sound lines swirl around his head.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8113
+  },
+  {
+   "out": "img/o-loud-night-b.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a dark bedroom at night, a bed, a window with a crescent moon. Scene: the yellow man sits up in bed pressing both hands over his ears, eyes squeezed shut; dozens of small white line-art speech bubbles and zigzag sound lines swirl around his head.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 8215
+  }
+ ]
+}

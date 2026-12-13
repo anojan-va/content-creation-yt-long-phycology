@@ -1,0 +1,31 @@
+{
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "2048x1152",
+ "workers": 4,
+ "jobs": [
+  {
+   "out": "img/o-brain-meeting-c.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a dark bedroom at night, a bed with the pillow on the LEFT, seen from the side. Scene: the yellow man lies on his back with his head on the pillow on the left, a dark blanket covering him from the waist down, BOTH arms resting on top of the blanket with BOTH hands clearly visible; eyes wide open, worried. Above his head floats a large white line-art thought cloud, and inside the cloud is a small boardroom table with five empty office chairs around it, like a meeting about to start.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 9311
+  },
+  {
+   "out": "img/o-brain-meeting-d.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a dark bedroom at night, a bed with the pillow on the LEFT, seen from the side. Scene: the yellow man lies on his back with his head on the pillow on the left, a dark blanket covering him from the waist down, BOTH arms resting on top of the blanket with BOTH hands clearly visible; eyes wide open, worried. Above his head floats a large white line-art thought cloud, and inside the cloud is a small boardroom table with five empty office chairs around it, like a meeting about to start.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 9422
+  },
+  {
+   "out": "img/o-brain-meeting-e.jpg",
+   "prompt": "Use the reference image ONLY for how the yellow man looks and the drawing style. Draw a NEW composition and camera angle as described. Completely replace the background. Only ONE yellow figure in the image. Minimalist illustration on a pure black background, clean thin white line art with no shading. No colour anywhere except the glowing yellow man. No text, letters or captions in the image unless described. Horizontal 16:9 widescreen composition, cinematic framing. Correct anatomy: every person has exactly one head, two arms, two hands and two legs; no extra or duplicated limbs. The main character is a faceless glowing neon-yellow mannequin man: round bald head, simple cartoon face with two black dot eyes, thin black eyebrows and a small black mouth, smooth solid yellow body with a soft yellow neon glow, no clothes, no hair. Setting: a dark bedroom at night, a bed with the pillow on the LEFT, seen from the side. Scene: the yellow man lies on his back with his head on the pillow on the left, a dark blanket covering him from the waist down, BOTH arms resting on top of the blanket with BOTH hands clearly visible; eyes wide open, worried. Above his head floats a large white line-art thought cloud, and inside the cloud is a small boardroom table with five empty office chairs around it, like a meeting about to start.",
+   "refs": [
+    "../../reels/refs/man.jpg"
+   ],
+   "seed": 9533
+  }
+ ]
+}
